@@ -20,7 +20,7 @@ public class SandboxWorker extends Thread {
         String name = submission.getStudentName();
         System.out.println("[RUNNING] Evaluating submission for: " + name);
         try {
-            int score = submission.isPriorityUser() ? submission.evaluate(10) : submission.evaluate();
+            int score = submission.isPriorityUser() ? submission.evaluate(0) : submission.evaluate();
             leaderboard.recordResult(name, score);
             System.out.println("[ACCEPTED] " + name + " passed all test cases! Score: " + score);
         } catch (WrongAnswerException e) {

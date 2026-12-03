@@ -14,7 +14,9 @@ public class ContestSubmission extends CodeSubmission {
         return isPriorityUser;
     }
 
-    public int evaluate(int bonusPoints) throws WrongAnswerException, InterruptedException {
-        return super.evaluate() + bonusPoints;
+    // Overloaded method: deducts late/penalty points while keeping max score at 100
+    public int evaluate(int penaltyPoints) throws WrongAnswerException, InterruptedException {
+        int baseScore = super.evaluate();
+        return Math.max(0, baseScore - penaltyPoints);
     }
 }
